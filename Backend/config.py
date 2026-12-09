@@ -13,7 +13,7 @@ SERPAPI_KEY = os.getenv("SERPAPI_KEY")
 # Frontend origins allowed to call this API (comma separated)
 CORS_ORIGINS = [
     o.strip()
-    for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",")
+    for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173,https://wolvix-geo-agent.vercel.app").split(",")
     if o.strip()
 ]
 
