@@ -85,8 +85,11 @@ async def crawl_node(state: GEOState) -> dict[str, Any]:
         print("[CRAWLER] Website fetched successfully")
     
     except Exception as exc:
-        log.warning("Site metadata collection failed (%s)", type(exc).__name__)
+        log.exception("Site metadata collection failed")
+        print(f"ACTUAL ERROR: {repr(exc)}", flush=True)
         site_result = {"error": "Site metadata collection failed."}
+        # log.warning("Site metadata collection failed (%s)", type(exc).__name__)
+        # site_result = {"error": "Site metadata collection failed."}
 
     return {
         "page_result": fetched,
