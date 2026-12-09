@@ -22,7 +22,11 @@ async def run_geo_agent(request: GEOAgentRequest):
         "execution_log": [],
     }
     try:
+        print("[API] Request received")
+
         result = await geo_graph.ainvoke(initial_state)
+
+        print("[API] Graph execution completed")
         return {
             "success": True,
             "url": result.get("url", str(request.url)),

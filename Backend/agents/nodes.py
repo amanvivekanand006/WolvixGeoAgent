@@ -59,22 +59,31 @@ Search prompts: {state['prompts']}
 
 async def crawl_node(state: GEOState) -> dict[str, Any]:
     """Fetch the target page once and share parsed data with all specialists."""
+    
+    print("[CRAWLER] Started")
+    
     url = state["url"]
     await assert_public_url(url)
-    fetched = await smart_fetch(url)
-    page = fetched.get("page") or {}
-    status_code = page.get("status_code")
-    if status_code and status_code >= 400:
-        raise ValueError(f"Website returned HTTP {status_code}.")
-    content_type = page.get("content_type") or ""
-    if content_type and "html" not in content_type.lower():
-        raise ValueError(f"The supplied URL did not return an HTML page ({content_type}).")
 
-    final_url = page.get("url") or url
     try:
+        fetched = await smart_fetch(url)
+        page = fetched.get("page") or {}
+        status_code = page.get("status_code")
+        if status_code and status_code >= 400:
+            raise ValueError(f"Website returned HTTP {status_code}.")
+        content_type = page.get("content_type") or ""
+        if content_type and "html" not in content_type.lower():
+            raise ValueError(f"The supplied URL did not return an HTML page ({content_type}).")
+
+        final_url = page.get("url") or url
+    
+        print("[CRAWLER Try block] Started")
+
         site_result = await collect_site_data(final_url)
         if not isinstance(site_result, dict):
             site_result = {"error": "Site metadata could not be collected."}
+        print("[CRAWLER] Website fetched successfully")
+    
     except Exception as exc:
         log.warning("Site metadata collection failed (%s)", type(exc).__name__)
         site_result = {"error": "Site metadata collection failed."}

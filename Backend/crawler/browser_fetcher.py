@@ -1,5 +1,5 @@
 from playwright.async_api import async_playwright
-
+import asyncio
 
 async def fetch_rendered_page(url: str):
     """
@@ -8,6 +8,13 @@ async def fetch_rendered_page(url: str):
     This is used as a fallback for JavaScript-heavy
     websites such as React applications.
     """
+    loop = asyncio.get_running_loop()
+
+    print("[PLAYWRIGHT] Event loop:", type(loop).__name__)
+    print(
+        "[PLAYWRIGHT] Event loop policy:",
+        type(asyncio.get_event_loop_policy()).__name__
+    )
 
     async with async_playwright() as p:
 

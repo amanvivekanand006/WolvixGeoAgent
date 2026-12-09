@@ -32,13 +32,15 @@ async def smart_fetch(url: str):
     # --------------------------------
     # STEP 2: CHECK CONTENT
     # --------------------------------
+    
+    print("[SMART FETCH] Initial text length:", initial_text_length)
 
     needs_browser = (
         200 <= initial_page["status_code"] < 300
         and initial_text_length < MIN_TEXT_LENGTH
     )
 
-
+    print("[SMART FETCH] Needs browser:", needs_browser)
     # --------------------------------
     # NORMAL HTML WEBSITE
     # --------------------------------
