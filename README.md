@@ -11,10 +11,6 @@ with practical recommendations.
 
 > **Live demo:** [View Wolvix GEO Agent](https://geo.wolvixstudio.in/)\
 
-Replace `YOUR_FRONTEND_LIVE_DEMO_URL` with the deployed frontend URL
-before publishing. The backend link is the API service, not necessarily
-the user-facing web app.
-
 ## Features
 
 -   **Website audit:** Reviews website and on-page elements to identify
@@ -212,12 +208,9 @@ server. Use the environment-variable name expected by the frontend code.
 
 ## Deployment
 
-The backend is deployed on Render:
+The backend is deployed on Render.
 
--   **Backend service:** https://wolvixgeoagent.onrender.com
--   **API documentation:** https://wolvixgeoagent.onrender.com/docs
-
-Add the frontend live URL to the Live Demo section once confirmed.
+The Frontend is deployed on Vercel.
 
 For production, configure the required environment variables in the
 hosting provider, ensure the Playwright Chromium browser is installed
